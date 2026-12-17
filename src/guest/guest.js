@@ -41,14 +41,15 @@ function write(key, value) {
   }
 }
 
-// Only the plain app link starts a guest. The free checks (/sat, /nsu, /brac)
-// and the /sample round keep their own signed-out flow.
+// Direct links open the landing page, where one tap ("Start now") makes the
+// guest account (Landing.jsx). Only a link that says so (?guest=1, for ads or
+// QR codes that should skip the landing page) starts a guest by itself.
 export function shouldAutoGuest() {
   if (read(OFF_KEY)) return false;
 
   const path = window.location.pathname.replace(/\/+$/, '');
 
-  return path === '' || path === '/index.html';
+  return (path === '' || path === '/index.html') && new URLSearchParams(window.location.search).get('guest') === '1';
 }
 
 export const guestLeaveText = (lang) =>

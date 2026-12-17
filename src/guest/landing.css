@@ -1,0 +1,215 @@
+/* Landing: one-tap guest start, log in as a quiet modal (Landing.jsx). */
+
+.lp-go {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 22px 0 18px;
+}
+
+.lp-go-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+  color: var(--on-accent);
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -8px rgba(79, 70, 229, 0.65), 0 0 0 0 rgba(79, 70, 229, 0.35);
+  animation: lp-go-pulse 2.8s ease-out infinite;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lp-go-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -8px rgba(79, 70, 229, 0.75);
+}
+
+.lp-go-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.lp-go-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  animation: none;
+}
+
+.lp-go-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.lp-go-btn:hover:not(:disabled) .lp-go-arrow {
+  transform: translateX(4px);
+}
+
+.lp-go-sub {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lp-go-login {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lp-go-login b {
+  color: var(--accent-ink);
+}
+
+.lp-go-login:hover b {
+  text-decoration: underline;
+}
+
+@keyframes lp-go-pulse {
+  0% {
+    box-shadow: 0 10px 28px -8px rgba(79, 70, 229, 0.65), 0 0 0 0 rgba(79, 70, 229, 0.35);
+  }
+  70%,
+  100% {
+    box-shadow: 0 10px 28px -8px rgba(79, 70, 229, 0.65), 0 0 0 18px rgba(79, 70, 229, 0);
+  }
+}
+
+/* three-step "zero friction" strip */
+.lp-quick {
+  padding-top: 8px;
+}
+
+.lp-quick-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-quick-steps li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.lp-quick-steps b {
+  font-size: 16px;
+}
+
+.lp-quick-steps small {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* log in / sign up, only when asked for */
+.lp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(22, 23, 29, 0.55);
+  backdrop-filter: blur(4px);
+  animation: lp-modal-in 0.18s ease;
+}
+
+.lp-modal-card {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 8px 8px 14px;
+  border-radius: 20px;
+  background: #fff !important;
+  opacity: 1;
+  backdrop-filter: none;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+}
+
+.lp-modal-card .lp-go-login {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.lp-modal-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lp-modal-note {
+  margin: 14px 44px 0 16px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@keyframes lp-modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .lp-go,
+  .lp-go-btn {
+    width: 100%;
+  }
+
+  .lp-go-btn {
+    justify-content: space-between;
+  }
+
+  .lp-quick-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-go-btn,
+  .lp-modal {
+    animation: none;
+  }
+
+  .lp-go-btn,
+  .lp-go-arrow {
+    transition: none;
+  }
+}

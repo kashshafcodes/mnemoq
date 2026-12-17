@@ -1,6 +1,7 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import Auth from '../Auth';
 import { guestOn, startGuest } from '../guest/guest';
+import '../guest/landing.css';
 import { LanguageToggle, useI18n } from '../i18n';
 import { PRO } from '../proConfig';
 import { launchActive, priceOf, taka } from '../pricing';
@@ -19,21 +20,27 @@ const SampleRound = lazy(() => import('../sample/SampleRound'));
 const COPY = {
   en: {
     login: 'Log in',
-    start: 'Start free',
+    start: 'Start now',
+    startMain: 'Start now',
+    startSub: 'No sign-up. No email. Just start.',
+    quick: [['Tap start', 'You are in within seconds.'], ['Pick what to practise', 'SAT, NSU, BRAC or your own cards.'], ['Keep it if you like it', 'Add an email later, only if you want to save your progress.']],
+    quickKicker: 'Zero friction',
+    haveAccount: 'Already have an account?',
+    loginTitle: 'Log in',
+    close: 'Close',
+    guestFail: 'Could not start right now. Create a free account instead:',
     kicker: 'For SAT and NSU admission prep',
     title1: 'Stop making the',
     title2: 'same mistake twice.',
     lead: 'Mnemoq saves every question you get wrong and brings it back right before you would forget it. A few minutes a day, and the mistakes stop coming back on test day.',
-    ctaMain: 'Start free',
-    tryTitle: 'See where you stand in 20 minutes. Free, no sign-up.',
+    ctaMain: 'Start now',
+    tryTitle: 'Or see where you stand in 20 minutes. Free, no sign-up.',
     tryPick: 'Pick your exam:',
     tryExams: [
       ['sat', 'Digital SAT', '24 questions · 25 min · 400–1600 estimate'],
       ['nsu', 'NSU admission', '25 questions · 20 min · readiness score'],
       ['brac', 'BRAC admission', '24 questions · 20 min · readiness score'],
     ],
-    orAccount: 'Or create a free account',
-    guest: 'Just look around, no account',
     ctaTry: 'Take the free check',
     tryFree: 'Try it free, no sign-up',
     trust: ['Free plan, no card needed', 'Works on your phone', 'English and বাংলা'],
@@ -67,26 +74,32 @@ const COPY = {
       [payText(PRO.payment, 'en', 'landingFaqQ'), payText(PRO.payment, 'en', 'landingFaqA')],
     ],
     finalTitle: 'Your next mistake is your next point.',
-    finalLead: 'Create a free account and save your first card in under a minute.',
+    finalLead: 'Tap start and save your first card in under a minute. No account needed.',
     footer: 'Made in Bangladesh for students everywhere.',
   },
   bn: {
     login: 'লগ ইন',
-    start: 'ফ্রি শুরু করুন',
+    start: 'এখনই শুরু করুন',
+    startMain: 'এখনই শুরু করুন',
+    startSub: 'সাইন আপ নেই। ইমেইল নেই। শুধু শুরু করুন।',
+    quick: [['শুরু চাপুন', 'কয়েক সেকেন্ডেই ভেতরে।'], ['কী প্র্যাকটিস করবেন বেছে নিন', 'SAT, NSU, BRAC বা নিজের কার্ড।'], ['ভালো লাগলে রেখে দিন', 'অগ্রগতি সংরক্ষণ করতে চাইলে পরে ইমেইল যোগ করুন।']],
+    quickKicker: 'কোনো ঝামেলা নেই',
+    haveAccount: 'আগেই অ্যাকাউন্ট আছে?',
+    loginTitle: 'লগ ইন',
+    close: 'বন্ধ করুন',
+    guestFail: 'এখন শুরু করা গেল না। বদলে ফ্রি অ্যাকাউন্ট খুলুন:',
     kicker: 'SAT ও NSU ভর্তি প্রস্তুতির জন্য',
     title1: 'একই ভুল',
     title2: 'আর দ্বিতীয়বার নয়।',
     lead: 'যে প্রশ্নগুলো ভুল করেন, Mnemoq সেগুলো সংরক্ষণ করে এবং ভুলে যাওয়ার ঠিক আগে আবার সামনে আনে। দিনে কয়েক মিনিট, আর পরীক্ষার দিন সেই ভুলগুলো আর ফিরে আসে না।',
-    ctaMain: 'ফ্রি শুরু করুন',
-    tryTitle: '২০ মিনিটে জানুন আপনি কোথায় আছেন। ফ্রি, সাইন আপ ছাড়াই।',
+    ctaMain: 'এখনই শুরু করুন',
+    tryTitle: 'অথবা ২০ মিনিটে জানুন আপনি কোথায় আছেন। ফ্রি, সাইন আপ ছাড়াই।',
     tryPick: 'আপনার পরীক্ষা বেছে নিন:',
     tryExams: [
       ['sat', 'ডিজিটাল SAT', '২৪টি প্রশ্ন · ২৫ মিনিট · ৪০০–১৬০০ স্কোর অনুমান'],
       ['nsu', 'NSU ভর্তি', '২৫টি প্রশ্ন · ২০ মিনিট · রেডিনেস স্কোর'],
       ['brac', 'BRAC ভর্তি', '২৪টি প্রশ্ন · ২০ মিনিট · রেডিনেস স্কোর'],
     ],
-    orAccount: 'অথবা ফ্রি অ্যাকাউন্ট খুলুন',
-    guest: 'অ্যাকাউন্ট ছাড়াই ঘুরে দেখুন',
     ctaTry: 'ফ্রি চেক দিন',
     tryFree: 'সাইন আপ ছাড়াই ফ্রি চেষ্টা করুন',
     trust: ['ফ্রি প্ল্যান, কার্ড লাগবে না', 'ফোনেই চলে', 'English ও বাংলা'],
@@ -120,7 +133,7 @@ const COPY = {
       [payText(PRO.payment, 'bn', 'landingFaqQ'), payText(PRO.payment, 'bn', 'landingFaqA')],
     ],
     finalTitle: 'আপনার পরের ভুলই আপনার পরের নম্বর।',
-    finalLead: 'ফ্রি অ্যাকাউন্ট খুলে এক মিনিটের মধ্যে প্রথম কার্ড সেভ করুন।',
+    finalLead: 'শুরু চাপুন, এক মিনিটের মধ্যে প্রথম কার্ড সেভ করুন। অ্যাকাউন্ট লাগবে না।',
     footer: 'বাংলাদেশে তৈরি, সব শিক্ষার্থীর জন্য।',
   },
 };
@@ -169,7 +182,6 @@ const CheckIcon = () => (
 export default function Landing() {
   const { lang } = useI18n();
   const c = COPY[lang] || COPY.en;
-  const formRef = useRef(null);
   const from = PRO.offers[0];
   const best = PRO.offers.find((o) => o.best) || from;
   // The /sample link (main.jsx) opens the round straight away, on screen 1.
@@ -194,11 +206,13 @@ export default function Landing() {
   }
 
   // Into the app with no account (src/guest/guest.js). App.jsx picks up the
-  // new session; if guest accounts are off, jump to the sign-up form instead.
+  // new session; if guest accounts are off, open the sign-up form instead.
   const [guestBusy, setGuestBusy] = useState(false);
+  const [authOpen, setAuthOpen] = useState(null); // null | 'login' | 'signup'
+  const [guestFailed, setGuestFailed] = useState(false);
 
-  async function enterAsGuest() {
-    track('cta_click', { page: 'landing', where: 'guest' });
+  async function enterAsGuest(where = 'guest') {
+    track('cta_click', { page: 'landing', where });
     setGuestBusy(true);
     guestOn();
     if (isSampleLink()) window.history.replaceState(null, '', '/');
@@ -206,16 +220,24 @@ export default function Landing() {
 
     if (result.error) {
       setGuestBusy(false);
-      goSignup(null);
+      setGuestFailed(true);
+      setAuthOpen('signup');
     }
   }
 
-  // where = null: already counted by the caller (the sample's save button).
-  function goSignup(where) {
+  function openLogin(where) {
     if (where) track('cta_click', { page: 'landing', where });
-    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => document.getElementById('auth-email')?.focus({ preventScroll: true }), 450);
+    setGuestFailed(false);
+    setAuthOpen('login');
   }
+
+  useEffect(() => {
+    if (!authOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setAuthOpen(null);
+
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [authOpen]);
 
   return (
     <div className="lp">
@@ -223,10 +245,10 @@ export default function Landing() {
         <MnemoqLogo size={30} />
         <div className="lp-nav-right">
           <LanguageToggle />
-          <button type="button" className="mq-btn mq-btn-ghost lp-hide-sm" onClick={() => goSignup('nav_login')}>
+          <button type="button" className="mq-btn mq-btn-ghost lp-hide-sm" onClick={() => openLogin('nav_login')}>
             {c.login}
           </button>
-          <button type="button" className="mq-btn mq-btn-primary" onClick={() => goSignup('nav')}>
+          <button type="button" className="mq-btn mq-btn-primary" onClick={() => enterAsGuest('nav')} disabled={guestBusy}>
             {c.start}
           </button>
         </div>
@@ -239,6 +261,18 @@ export default function Landing() {
             {c.title1} <span className="lp-hl">{c.title2}</span>
           </h1>
           <p className="lp-lead">{c.lead}</p>
+          <div className="lp-go">
+            <button type="button" className="lp-go-btn" onClick={() => enterAsGuest('hero_start')} disabled={guestBusy}>
+              <span>{c.startMain}</span>
+              <span className="lp-go-arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+            <p className="lp-go-sub">{c.startSub}</p>
+            <button type="button" className="lp-go-login" onClick={() => openLogin('hero_login')}>
+              {c.haveAccount} <b>{c.login}</b>
+            </button>
+          </div>
           <button
             type="button"
             className="lp-sample"
@@ -272,12 +306,6 @@ export default function Landing() {
                 </a>
               ))}
             </div>
-            <button type="button" className="lp-try-account" onClick={() => goSignup('hero')}>
-              {c.orAccount}
-            </button>
-            <button type="button" className="lp-try-account" onClick={enterAsGuest} disabled={guestBusy}>
-              {c.guest} →
-            </button>
           </div>
           <ul className="lp-trust">
             {c.trust.map((item) => (
@@ -287,10 +315,22 @@ export default function Landing() {
             ))}
           </ul>
         </div>
-        <div className="lp-hero-side" ref={formRef} id="start">
+        <div className="lp-hero-side" id="start">
           <DemoCard />
-          <Auth compact />
         </div>
+      </section>
+
+      <section className="lp-section lp-quick">
+        <p className="lp-kicker">{c.quickKicker}</p>
+        <ol className="lp-quick-steps">
+          {c.quick.map(([title, body], i) => (
+            <li key={title}>
+              <span className="lp-step-n">{i + 1}</span>
+              <b>{title}</b>
+              <small>{body}</small>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="lp-section" id="how">
@@ -362,7 +402,7 @@ export default function Landing() {
                 </li>
               ))}
             </ul>
-            <button type="button" className="mq-btn mq-btn-ghost mq-btn-block" onClick={() => goSignup('price_free')}>
+            <button type="button" className="mq-btn mq-btn-ghost mq-btn-block" onClick={() => enterAsGuest('price_free')} disabled={guestBusy}>
               {c.start}
             </button>
           </article>
@@ -383,7 +423,7 @@ export default function Landing() {
                 </li>
               ))}
             </ul>
-            <button type="button" className="mq-btn mq-btn-primary mq-btn-block" onClick={() => goSignup('price_pro')}>
+            <button type="button" className="mq-btn mq-btn-primary mq-btn-block" onClick={() => enterAsGuest('price_pro')} disabled={guestBusy}>
               {c.start}
             </button>
           </article>
@@ -407,7 +447,7 @@ export default function Landing() {
           <button type="button" className="mq-btn mq-btn-primary mq-btn-lg" onClick={() => goTry('final_try')}>
             {c.ctaTry} <span aria-hidden="true">→</span>
           </button>
-          <button type="button" className="mq-btn mq-btn-ghost mq-btn-lg" onClick={() => goSignup('final')}>
+          <button type="button" className="mq-btn mq-btn-ghost mq-btn-lg" onClick={() => enterAsGuest('final')} disabled={guestBusy}>
             {c.ctaMain}
           </button>
         </div>
@@ -426,21 +466,38 @@ export default function Landing() {
             onClose={closeSample}
             onSignup={() => {
               closeSample();
-              setTimeout(() => goSignup(null), 50);
+              enterAsGuest('sample_save');
             }}
             onLogin={() => {
               closeSample();
-              setTimeout(() => goSignup('sample_login'), 50);
+              openLogin('sample_login');
             }}
           />
         </Suspense>
       )}
 
       <div className="lp-sticky">
-        <button type="button" className="mq-btn mq-btn-primary mq-btn-block" onClick={() => goTry('sticky_try')}>
-          {c.ctaTry} <span aria-hidden="true">→</span>
+        <button type="button" className="mq-btn mq-btn-primary mq-btn-block" onClick={() => enterAsGuest('sticky_start')} disabled={guestBusy}>
+          {c.startMain} <span aria-hidden="true">→</span>
         </button>
       </div>
+
+      {authOpen && (
+        <div className="lp-modal" role="dialog" aria-modal="true" aria-label={c.loginTitle} onClick={(e) => e.target === e.currentTarget && setAuthOpen(null)}>
+          <div className="lp-modal-card">
+            <button type="button" className="lp-modal-x" onClick={() => setAuthOpen(null)} aria-label={c.close}>
+              ×
+            </button>
+            {guestFailed && <p className="lp-modal-note">{c.guestFail}</p>}
+            <Auth compact startWith={authOpen} />
+            {!guestFailed && (
+              <button type="button" className="lp-go-login" onClick={() => { setAuthOpen(null); enterAsGuest('modal_guest'); }}>
+                <b>{c.startMain}</b> · {c.startSub}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Auth from '../Auth';
 import { scoreSections } from '../diagnosticScore';
 import { saveGuestResult } from '../guestResult';
+import { guestOn, startGuest } from '../guest/guest';
 import { LanguageToggle } from '../i18n';
 import { NSU_ENGLISH } from '../mockBank/nsuEnglish.js';
 import { NSU_QUANT } from '../mockBank/nsuQuant.js';
@@ -10,6 +11,7 @@ import { preparedFor } from '../mockBank';
 import { SUBJECT_CATALOG } from '../paths';
 import { FREE_BANK } from '../sat/bank';
 import '../sat/sat.css';
+import '../guest/landing.css';
 import { track } from '../track';
 import MnemoqLogo from './MnemoqLogo';
 import SatTest from './sat/SatTest';
@@ -153,6 +155,22 @@ export default function TryDiagnostic({ exam }) {
   const [phase, setPhase] = useState('intro'); // intro | run | gate
   const [result, setResult] = useState(null);
   const [run, setRun] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [showAuth, setShowAuth] = useState(false);
+
+  // See the score with no sign-up: a guest account is made and App.jsx saves
+  // the waiting result into it. If guest accounts are off, show the form.
+  async function reveal() {
+    track('cta_click', { page: `try-${exam}`, where: 'reveal_guest' });
+    setBusy(true);
+    guestOn();
+    const made = await startGuest(`try-${exam}`);
+
+    if (made.error) {
+      setBusy(false);
+      setShowAuth(true);
+    }
+  }
 
   useEffect(() => {
     track('landing_view', { page: `try-${exam}` });
@@ -223,16 +241,26 @@ export default function TryDiagnostic({ exam }) {
             <p className="lp-kicker">Done. Well done!</p>
             <h1>Your result is ready</h1>
             <p className="lp-lead">
-              You answered {result.correct} of {result.total} correctly in {minutes} {minutes === 1 ? 'minute' : 'minutes'}. Create a free
-              account to see {info.resultLower}, your section scores and what to fix first.
+              You answered {result.correct} of {result.total} correctly in {minutes} {minutes === 1 ? 'minute' : 'minutes'}. Tap below to see{' '}
+              {info.resultLower}, your section scores and what to fix first.
             </p>
-            <div className="try-locked" aria-hidden="true">
-              <span>{info.resultLabel}</span>
-              <b>{exam === 'sat' ? '1•••' : '••'}</b>
-              <i>Unlocks when you sign up</i>
+            <div className="lp-go">
+              <button type="button" className="lp-go-btn" onClick={reveal} disabled={busy}>
+                <span>See my result</span>
+                <span className="lp-go-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+              <p className="lp-go-sub">No sign-up needed. Add an email later if you want to keep it.</p>
             </div>
           </div>
-          <Auth compact title="See my result" subtitle="Free account. Your result is saved to it straight away." />
+          {showAuth ? (
+            <Auth compact title="See my result" subtitle="Free account. Your result is saved to it straight away." />
+          ) : (
+            <button type="button" className="lp-go-login" onClick={() => setShowAuth(true)}>
+              Already have an account? <b>Log in</b>
+            </button>
+          )}
         </section>
       )}
     </div>
