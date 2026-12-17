@@ -25,6 +25,9 @@ const COPY = {
     startSub: 'No sign-up. No email. Just start.',
     quick: [['Tap start', 'You are in within seconds.'], ['Pick what to practise', 'SAT, NSU, BRAC or your own cards.'], ['Keep it if you like it', 'Add an email later, only if you want to save your progress.']],
     quickKicker: 'Zero friction',
+    filmKicker: 'The 46-second version',
+    filmTitle: 'Why we forget, and how Mnemoq stops it.',
+    filmLabel: 'Mnemoq launch film, 46 seconds',
     haveAccount: 'Already have an account?',
     loginTitle: 'Log in',
     close: 'Close',
@@ -84,6 +87,9 @@ const COPY = {
     startSub: 'সাইন আপ নেই। ইমেইল নেই। শুধু শুরু করুন।',
     quick: [['শুরু চাপুন', 'কয়েক সেকেন্ডেই ভেতরে।'], ['কী প্র্যাকটিস করবেন বেছে নিন', 'SAT, NSU, BRAC বা নিজের কার্ড।'], ['ভালো লাগলে রেখে দিন', 'অগ্রগতি সংরক্ষণ করতে চাইলে পরে ইমেইল যোগ করুন।']],
     quickKicker: 'কোনো ঝামেলা নেই',
+    filmKicker: '৪৬ সেকেন্ডে পুরোটা',
+    filmTitle: 'আমরা কেন ভুলে যাই, আর Mnemoq কীভাবে তা ঠেকায়।',
+    filmLabel: 'Mnemoq লঞ্চ ফিল্ম, ৪৬ সেকেন্ড',
     haveAccount: 'আগেই অ্যাকাউন্ট আছে?',
     loginTitle: 'লগ ইন',
     close: 'বন্ধ করুন',
@@ -318,6 +324,29 @@ export default function Landing() {
         <div className="lp-hero-side" id="start">
           <DemoCard />
         </div>
+      </section>
+
+      <section className="lp-section lp-film" id="film">
+        <p className="lp-kicker">{c.filmKicker}</p>
+        <h2>{c.filmTitle}</h2>
+        {/* Nothing downloads until play is tapped (preload="none"). */}
+        <video
+          className="lp-film-video"
+          src="/film/mnemoq-film-1080.mp4"
+          poster="/film/mnemoq-film-poster.jpg"
+          controls
+          playsInline
+          preload="none"
+          width="1920"
+          height="1080"
+          aria-label={c.filmLabel}
+          onPlay={(e) => {
+            if (e.currentTarget.dataset.tracked) return;
+            e.currentTarget.dataset.tracked = '1';
+            track('film_play', { page: 'landing' });
+          }}
+          onEnded={() => track('film_end', { page: 'landing' })}
+        />
       </section>
 
       <section className="lp-section lp-quick">

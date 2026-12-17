@@ -181,6 +181,17 @@
   font-weight: 600;
 }
 
+.lp-film-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 18px;
+  border-radius: 18px;
+  background: #1a1440;
+  box-shadow: 0 30px 80px -30px rgba(20, 10, 60, 0.45);
+}
+
 @keyframes lp-modal-in {
   from {
     opacity: 0;
